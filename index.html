@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CharlyOS">
+    <meta name="theme-color" content="#050505">
+    
+    <title>Charly RPG iOS</title>
+    <link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body>
+    <div class="app-container">
+        
+        <header class="hero-banner">
+            <div class="avatar-ring"><div class="avatar">CL</div></div>
+            <div class="hero-details">
+                <h1>CHARLY</h1>
+                <div class="badges">
+                    <span class="badge lvl">Nvl <span id="lvl">1</span></span>
+                    <span class="badge class">CEO</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="view-home" class="view-section active">
+            
+            <div class="card stats-visual">
+                <h3>PERFIL DE HABILIDADES</h3>
+                <div id="radar-chart-container" class="radar-container"></div>
+                <div class="stats-grid-text">
+                    <div class="stat-box"><span class="s-label str">Fuerza</span><span id="val-str">0</span></div>
+                    <div class="stat-box"><span class="s-label int">Intelecto</span><span id="val-int">0</span></div>
+                    <div class="stat-box"><span class="s-label cha">Social</span><span id="val-cha">0</span></div>
+                    <div class="stat-box"><span class="s-label wrk">Trabajo</span><span id="val-wrk">0</span></div>
+                    <div class="stat-box"><span class="s-label cre">Creativo</span><span id="val-cre">0</span></div>
+                    <div class="stat-box"><span class="s-label eco">Ahorro</span><span id="val-eco">0</span></div>
+                </div>
+            </div>
+
+            <div class="card vital-stats">
+                <div class="stat-row">
+                    <span class="stat-label">⚡ XP</span>
+                    <div class="progress-track"><div id="xp-fill" class="progress-bar xp-color" style="width: 0%"></div></div>
+                </div>
+                <div class="stat-row mt-2">
+                    <span class="stat-label">❤️ HP</span>
+                    <div class="progress-track"><div id="hp-fill" class="progress-bar hp-color" style="width: 100%"></div></div>
+                </div>
+            </div>
+
+            <div class="card goal-card">
+                <div class="card-header">
+                    <h3>📸 META LEGENDARIA</h3>
+                    <span id="percent-display" class="highlight-blue">0%</span>
+                </div>
+                <h2 id="savings-display" class="big-money">$0</h2>
+                <div class="progress-track large-track"><div id="camera-fill" class="progress-bar camera-color" style="width: 0%"></div></div>
+            </div>
+
+            <div id="home-today-events"></div>
+
+            <div class="card creator-card">
+                <h3>🛠️ AGREGAR HÁBITO PERSONAL</h3>
+                <div class="form-grid">
+                    <input type="text" id="new-habit-name" placeholder="Ej: Meditar 10min">
+                    <div class="row-group">
+                        <select id="new-habit-stat" class="dark-select">
+                            <option value="str">Fuerza</option>
+                            <option value="int">Intelecto</option>
+                            <option value="cha">Social</option>
+                            <option value="wrk">Trabajo</option>
+                            <option value="cre">Creativo</option>
+                            <option value="eco">Ahorro</option>
+                        </select>
+                        <select id="new-habit-xp" class="dark-select" style="width: 80px;">
+                            <option value="15">15 XP</option>
+                            <option value="30">30 XP</option>
+                            <option value="50">50 XP</option>
+                        </select>
+                    </div>
+                    <button onclick="addCustomHabit()" class="btn-full" style="border: 1px solid #444; color: #fff;">AÑADIR A RUTINA</button>
+                </div>
+            </div>
+
+            <div id="custom-quests-container" class="quests-section"></div>
+
+            <div class="quests-section">
+                <h3>⚔️ RUTINA BASE</h3>
+                
+                <h4 class="category-title str">🔥 FÍSICO</h4>
+                <div class="quest-list">
+                    <div class="quest-item daily" onclick="addXP(30, 'str', this)">
+                        <span class="q-icon">💪</span><div class="q-info"><h4>40 Flexiones + 50 Abs</h4><span>+30 XP / +1 STR</span></div>
+                    </div>
+                    <div class="quest-item daily" onclick="addXP(50, 'str', this)">
+                        <span class="q-icon">🏃</span><div class="q-info"><h4>Correr 3 vueltas parque</h4><span>+50 XP / +2 STR</span></div>
+                    </div>
+                </div>
+
+                <h4 class="category-title int">🧠 INTELECTO</h4>
+                <div class="quest-list">
+                    <div class="quest-item daily" onclick="addXP(15, 'int', this)">
+                        <span class="q-icon">🦉</span><div class="q-info"><h4>Lección Duolingo</h4><span>+15 XP / +1 INT</span></div>
+                    </div>
+                    <div class="quest-item daily" onclick="addXP(15, 'int', this)">
+                        <span class="q-icon">📖</span><div class="q-info"><h4>Leer 3 páginas libro</h4><span>+15 XP / +1 INT</span></div>
+                    </div>
+                </div>
+                
+                <h4 class="category-title cha">❤️ SOCIAL / FAMILIA</h4>
+                <div class="quest-list">
+                    <div class="quest-item daily" onclick="addXP(40, 'cha', this)">
+                        <span class="q-icon">👧</span><div class="q-info"><h4>Tiempo con Hermana</h4><span>+40 XP / +1 CHA</span></div>
+                    </div>
+                    <div class="quest-item daily" onclick="addXP(40, 'cha', this)">
+                        <span class="q-icon">👩</span><div class="q-info"><h4>Conversar con Mami</h4><span>+40 XP / +1 CHA</span></div>
+                    </div>
+                    <div class="quest-item daily" onclick="addXP(30, 'cha', this)">
+                        <span class="q-icon">🏠</span><div class="q-info"><h4>Actividad en Familia</h4><span>+30 XP / +1 CHA</span></div>
+                    </div>
+                </div>
+
+                <h4 class="category-title work">💼 TRABAJO / SSNOVA3</h4>
+                <div class="quest-list">
+                    <div class="quest-item daily" onclick="addXP(30, 'wrk', this)">
+                        <span class="q-icon">🔨</span><div class="q-info"><h4>Avances en Proyectos</h4><span>+30 XP / +1 WRK</span></div>
+                    </div>
+                    <div class="quest-item daily" onclick="addXP(30, 'cre', this)">
+                        <span class="q-icon">💡</span><div class="q-info"><h4>Guiones para Ideas</h4><span>+30 XP / +1 CRE</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card weekly-card">
+                <div class="card-header">
+                    <h3>🏆 FREELANCE (ECO++)</h3>
+                    <button onclick="newWeek()" class="btn-tiny">Reset</button>
+                </div>
+                <div class="quest-list">
+                    <div class="quest-item weekly" onclick="completeWeekly(20, 200, this)">
+                        <span class="q-icon">💸</span><div class="q-info"><h4>Ganar $20 Extra</h4><span>+$20 / +200 XP</span></div>
+                    </div>
+                    <div class="quest-item weekly epic" onclick="completeWeekly(30, 400, this)">
+                        <span class="q-icon">💰</span><div class="q-info"><h4>Ganar $30 Extra</h4><span>+$30 / +400 XP</span></div>
+                    </div>
+                    <div class="quest-item weekly legendary" onclick="completeWeekly(60, 1000, this)">
+                        <span class="q-icon">💎</span><div class="q-info"><h4>Ganar $60 Extra</h4><span>+$60 / +1000 XP</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="backup-area">
+                <button onclick="exportSave()" class="btn-backup">💾 GUARDAR DATA</button>
+                <div style="margin-top:5px; display:flex; gap:5px;">
+                    <input type="text" id="import-code" placeholder="Pegar código">
+                    <button onclick="importSave()" class="btn-restore">CARGAR</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-agenda" class="view-section" style="display: none;">
+            <h2 class="section-title">📅 CALENDARIO</h2>
+            <div class="card calendar-visual">
+                <div class="calendar-header">
+                    <button onclick="changeMonth(-1)" class="cal-nav-btn">◀</button>
+                    <h3 id="calendar-month-year">...</h3>
+                    <button onclick="changeMonth(1)" class="cal-nav-btn">▶</button>
+                </div>
+                <div class="calendar-weekdays"><div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sa</div></div>
+                <div id="calendar-grid" class="calendar-grid"></div>
+                <div id="selected-day-info" class="selected-day-container" style="display:none;">
+                    <h4 id="sel-date-title">Eventos</h4>
+                    <div id="sel-events-list"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>AGREGAR EVENTO</h3>
+                <div class="form-grid">
+                    <input type="text" id="quick-evt-desc" placeholder="Título (ej: Examen)">
+                    <div class="row-group">
+                        <input type="date" id="quick-evt-date">
+                        <select id="quick-evt-type" class="dark-select">
+                            <option value="social">Social</option>
+                            <option value="uni">Universidad</option>
+                        </select>
+                    </div>
+                    <button onclick="addQuickEvent()" class="btn-full">GUARDAR</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-finance" class="view-section" style="display: none;">
+            <h2 class="section-title">📊 FINANZAS INTELIGENTES</h2>
+            
+            <div class="card finance-dashboard">
+                <div class="chart-wrapper">
+                    <div id="finance-pie" class="pie-chart"></div>
+                    <div class="pie-center"><span class="pie-label">Saldo Total</span><span id="fin-balance" class="pie-value">$0</span></div>
+                </div>
+                
+                <div class="finance-grid-stats">
+                    <div class="f-stat-item">
+                        <span class="f-label">Ingresos</span>
+                        <span id="health-income" class="text-green">$0</span>
+                    </div>
+                    <div class="f-stat-item">
+                        <span class="f-label">Gastos</span>
+                        <span id="health-expense" class="text-red">$0</span>
+                    </div>
+                    <div class="f-stat-item full-width">
+                        <span class="f-label">DIAGNÓSTICO</span>
+                        <span id="health-verdict" style="font-size: 1rem;">---</span>
+                    </div>
+                </div>
+
+                <div class="wallet-breakdown-container">
+                    <h4>💡 TU DINERO ($<span id="wb-total">0</span>) DEBERÍA ESTAR ASÍ:</h4>
+                    <div class="wb-row"><span>🏦 Ahorro (50%)</span><span id="wb-save">$0</span></div>
+                    <div class="wb-row"><span>🎮 Ocio (20%)</span><span id="wb-fun">$0</span></div>
+                    <div class="wb-row"><span>📈 Inversión (10%)</span><span id="wb-inv">$0</span></div>
+                    <div class="wb-row"><span>🏠 Fijos (20%)</span><span id="wb-fix">$0</span></div>
+                </div>
+            </div>
+
+            <div class="card fixed-expenses-card">
+                <div class="card-header">
+                    <h3>📅 GASTOS FIJOS MENSUALES</h3>
+                    <button onclick="resetMonthlyExpenses()" class="btn-tiny">Reset Mes</button>
+                </div>
+                <div id="fixed-expenses-list" class="fixed-list"></div>
+                <div class="input-group" style="margin-top:15px; border-top:1px solid #333; padding-top:10px;">
+                    <input type="text" id="new-fixed-name" placeholder="Ej: Internet">
+                    <div class="row-group">
+                        <input type="number" id="new-fixed-cost" placeholder="$" style="width: 70px;">
+                        <button onclick="addFixedExpense()" class="btn-green">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--neon-gold);">
+                <h3 style="color:var(--neon-gold)">💰 CALCULADORA NUEVO INGRESO</h3>
+                <div class="form-grid">
+                    <input type="number" id="smart-income-input" placeholder="Monto ganado (ej: 50)" oninput="calculateSmartBudget()">
+                    
+                    <div id="smart-budget-result" class="smart-budget-box" style="display:none;">
+                        <div class="sb-row"><span>🏦 Ahorro (50%)</span><span class="val" id="sb-save">$0</span></div>
+                        <div class="sb-row"><span>🎮 Ocio (20%)</span><span class="val" id="sb-fun">$0</span></div>
+                        <div class="sb-row"><span>📈 Inversión (10%)</span><span class="val" id="sb-inv">$0</span></div>
+                        <div class="sb-row"><span>🏠 Fijos (20%)</span><span class="val" id="sb-fix">$0</span></div>
+                    </div>
+                    
+                    <button onclick="applySmartIncome()" class="btn-green">REGISTRAR INGRESO</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>REGISTRAR GASTO VARIO</h3>
+                <div class="form-grid">
+                    <input type="text" id="fin-desc" placeholder="Motivo (ej: Pizza)">
+                    <div class="row-group">
+                        <input type="number" id="fin-amount" placeholder="$" style="width: 80px;">
+                        <select id="fin-cat" class="dark-select">
+                            <option value="food">🍔 Comida</option>
+                            <option value="transport">🚌 Transporte</option>
+                            <option value="invest">📸 Inversión</option>
+                            <option value="other">📦 Otros</option>
+                        </select>
+                    </div>
+                    <button onclick="addFinanceTransaction('expense')" class="btn-red">GASTAR</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>HISTORIAL</h3>
+                <table class="expense-table"><tbody id="finance-log"></tbody></table>
+            </div>
+        </div>
+
+        <div style="height: 90px;"></div>
+
+        <nav class="bottom-nav">
+            <button class="nav-btn active" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span class="nav-label">INICIO</span></button>
+            <button class="nav-btn" onclick="switchTab('agenda')"><span class="nav-icon">📅</span><span class="nav-label">AGENDA</span></button>
+            <button class="nav-btn" onclick="switchTab('finance')"><span class="nav-icon">📊</span><span class="nav-label">FINANZAS</span></button>
+        </nav>
+    </div>
+    
+    <button class="reset-btn-floating" onclick="newDay()">🔄</button>
+
+    <script src="js/script.js?v=28"></script>
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                for(let registration of registrations) registration.unregister();
+            });
+        }
+    </script>
+</body>
+</html>
